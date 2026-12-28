@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy - Soluna</title>
+<title>Privacy Policy - Cielis</title>
 <style>
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;max-width:720px;margin:0 auto;padding:2rem 1rem;color:#333}
 h1{font-size:1.5rem;margin-bottom:0.25rem}
@@ -20,11 +20,11 @@ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
 <body>
 
 <h1>Privacy Policy</h1>
-<p><em>Last updated: December 26, 2026</em></p>
+<p><em>Last updated: December 27, 2026</em></p>
 
 <h2>Introduction</h2>
-<p>Soluna (the "App") is developed and operated by Matteo Crippa ("we", "us", "our"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application, together with a detailed description of the third-party data the App presents.</p>
-<p>Soluna is a worldwide weather companion with one fixed mascot voice (part sun, part moon) available in twelve languages. It turns raw meteorological data into conversational, human-friendly advice: a "Today" dashboard (current conditions, 12-hour outlook, gear suggestions, air quality and pollen), a "Weekend" finder that looks up nearby outdoor places and scores their forecast, a live rain radar map, worldwide city search, and local rain alerts. <strong>Privacy is a core design principle</strong> — the App has no account, no analytics, and no backend of ours; the only data it sends out is your approximate coordinates, your city-search query, and nearby-place lookups to the third-party services it queries for weather information.</p>
+<p>Cielis (the "App") is developed and operated by Matteo Crippa ("we", "us", "our"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application, together with a detailed description of the third-party data the App presents.</p>
+<p>Cielis is a worldwide weather companion with one fixed mascot voice (part sun, part moon) available in twelve languages. It turns raw meteorological data into conversational, human-friendly advice: a "Today" dashboard (current conditions, 10-day forecast, 12-hour timeline, next-2-hours rain strip, gear suggestions, air quality and pollen, UV index, wind, sunrise/sunset, pressure, visibility, dew point), a "Weekend" finder that looks up nearby outdoor places and scores their forecast, a live rain radar map, worldwide city search, local rain and hail alerts, and a rain Live Activity with Dynamic Island plus Lock Screen and Home Screen widgets. <strong>Privacy is a core design principle</strong> — the App has no account, no analytics, and no backend of ours; the only data it sends out is your approximate coordinates, your city-search query, and nearby-place lookups to the third-party services it queries for weather information.</p>
 <p>By using the App, you agree to the collection and use of information in accordance with this policy.</p>
 
 <h2>Information We Collect</h2>
@@ -36,7 +36,8 @@ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
 <li>Your coordinates are sent to Open-Meteo (forecast and air quality APIs) solely to request the weather for your position; they are <strong>not</strong> logged, stored, or associated with any identifier by us</li>
 <li>Your coordinates are also sent to Apple Maps (MapKit) to center the radar map and to search for nearby outdoor places (beaches, parks, mountains, landmarks) around your home</li>
 <li>Your coordinates are sent to Apple's geocoder (CLGeocoder) to show your town name in the App</li>
-<li>No location data is ever sent to any server we operate (we operate none), and nothing is tracked in the background</li>
+<li>Tile coordinates derived from your home area are requested from RainViewer to load radar imagery; no account or identifier is attached</li>
+<li>No location data is ever sent to any server we operate (we operate none), and nothing is tracked in the background. Background refreshes of your home weather use the stored home coordinates, not background location access</li>
 </ul>
 <p>Your home location (name and coordinates) is stored locally on your device, including in the shared App Group container so widgets can show weather without reopening the App. You can change it anytime in Settings, or remove it by uninstalling the App.</p>
 <p>If you deny location permission, the App falls back to a default location (London) so core features still work; you can pick any city worldwide through the App's built-in search.</p>
@@ -62,12 +63,12 @@ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
 
 <h2>How We Use Your Information</h2>
 <ul>
-<li>To fetch the weather forecast for your approximate location from Open-Meteo</li>
+<li>To fetch the weather forecast, including UV index, wind, sunrise/sunset, pressure, visibility, dew point and the 2-hour rain strip, for your approximate location from Open-Meteo</li>
 <li>To fetch air quality and pollen data from the Open-Meteo air quality API (CAMS)</li>
 <li>To display your position on the radar map and find nearby places for the weekend finder</li>
 <li>To look up city names you search for through Open-Meteo geocoding</li>
-<li>To schedule local rain notifications entirely on your device</li>
-<li>To share your home weather with the App's widgets through the local App Group container</li>
+<li>To schedule local rain and hail notifications, and to keep the rain Live Activity up to date, entirely on your device</li>
+<li>To share your home weather with the App's widgets and Live Activity through the local App Group container, and to refresh that data in the background using iOS Background App Refresh</li>
 </ul>
 
 <h2>Legal Basis for Processing</h2>
@@ -92,14 +93,14 @@ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
 <tr><th>Service</th><th>What the App Uses It For</th><th>Data Sent</th></tr>
 </thead>
 <tbody>
-<tr><td>Open-Meteo Forecast API (<code>api.open-meteo.com</code>)</td><td>All weather forecasts: the Today dashboard, the Weekend finder, the widget's direct forecast refresh, and city search detail. The App can use Open-Meteo's best-match model or global numerical models (<strong>DWD ICON</strong>, <strong>GFS</strong>).</td><td>Approximate latitude/longitude + requested forecast parameters</td></tr>
-<tr><td>Open-Meteo Air Quality API (<code>air-quality-api.open-meteo.com</code>)</td><td>Air quality index (AQI), PM2.5/PM10, ozone, and pollen counts displayed in the Today dashboard. Data originates from the Copernicus Atmosphere Monitoring Service (CAMS); pollen values may be unavailable outside Europe and are then shown as "n.d."</td><td>Approximate latitude/longitude + requested air quality variables</td></tr>
+<tr><td>Open-Meteo Forecast API (<code>api.open-meteo.com</code>)</td><td>All weather forecasts: the Today dashboard (including 10-day forecast, UV, wind, sunrise/sunset, pressure, visibility, dew point and 15-minute precipitation), the Weekend finder, the widget's direct forecast refresh, and city search detail. The App can use Open-Meteo's best-match model or global numerical models (<strong>DWD ICON</strong>, <strong>GFS</strong>).</td><td>Approximate latitude/longitude + requested forecast parameters</td></tr>
+<tr><td>Open-Meteo Air Quality API (<code>air-quality-api.open-meteo.com</code>)</td><td>Air quality index (AQI), PM2.5, and pollen counts displayed in the Today dashboard. Data originates from the Copernicus Atmosphere Monitoring Service (CAMS); pollen values may be unavailable outside Europe and are then shown as "n.d."</td><td>Approximate latitude/longitude + requested air quality variables</td></tr>
 <tr><td>Open-Meteo Geocoding API (<code>geocoding-api.open-meteo.com</code>)</td><td>Worldwide city and town search, and choosing a home city, in the App's current language.</td><td>The search text you type, result count, language, and format</td></tr>
-<tr><td>RainViewer (<code>api.rainviewer.com</code>, tiles via <code>tilecache.rainviewer.com</code>)</td><td>The live global rain radar map and animation. RainViewer provides a free public, keyless API.</td><td>None (public catalog and map tile requests); standard HTTP headers only</td></tr>
+<tr><td>RainViewer (<code>api.rainviewer.com</code>, tiles via <code>tilecache.rainviewer.com</code>)</td><td>The live global rain radar map and animation. RainViewer provides a free public, keyless API.</td><td>Map tile coordinates derived from your home area to load radar imagery; standard HTTP headers, no account or identifier</td></tr>
 <tr><td>Apple MapKit / MKLocalSearch</td><td>Basemap for the radar map and discovery of nearby outdoor places (beaches, parks, national parks, campgrounds, hiking spots, landmarks) for the Weekend finder.</td><td>Your approximate coordinates and search region (resolved on-device for map rendering)</td></tr>
 <tr><td>Apple Geocoder (CLGeocoder)</td><td>Reverse-geocodes your position into a friendly town name shown in the App.</td><td>Your approximate coordinates (sent to Apple's geocoding service)</td></tr>
-<tr><td>Local Notifications</td><td>Rain alerts (up to 48&nbsp;h ahead) with a lead time you choose.</td><td>None — scheduling happens entirely on-device</td></tr>
-<tr><td>WidgetKit / App Group</td><td>Shows your home weather in the App's widgets.</td><td>None — data is shared locally inside the device's App Group container</td></tr>
+<tr><td>Local Notifications &amp; Live Activity</td><td>Rain and hail alerts (up to 48&nbsp;h ahead) with a lead time you choose, plus the rain Live Activity countdown on the Lock Screen and Dynamic Island.</td><td>None — scheduling and updates happen entirely on-device</td></tr>
+<tr><td>WidgetKit / ActivityKit / App Group</td><td>Shows your home weather in the App's Home Screen and Lock Screen widgets, and in the rain Live Activity.</td><td>None — data is shared locally inside the device's App Group container</td></tr>
 </tbody>
 </table>
 <p>Attribution and licenses of the data providers: <a href="https://open-meteo.com/en/license">Open-Meteo (CC BY 4.0, free for non-commercial use)</a>, <a href="https://www.rainviewer.com/terms.html">RainViewer</a>, <a href="https://ads.atmosphere.copernicus.eu/datasets/cams-europe-air-quality-forecasts">CAMS (Copernicus)</a>, and <a href="https://www.apple.com/legal/internet-services/maps/">Apple Maps</a>. The App is non-commercial.</p>
@@ -123,7 +124,7 @@ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
 <li><strong>On-device processing:</strong> All advice generation, notification scheduling, and caching happen locally on your device</li>
 <li><strong>Encrypted network requests:</strong> All requests to third-party services use HTTPS</li>
 <li><strong>App Sandbox:</strong> iOS sandboxing prevents unauthorized access by other applications</li>
-<li><strong>Data minimization:</strong> Only the minimum data necessary (coarse coordinates, search text) is sent, and only while the App is in use</li>
+<li><strong>Data minimization:</strong> Only the minimum data necessary (coarse coordinates, search text) is sent, and only for the weather and map requests described above, including background refreshes of your home weather</li>
 </ul>
 <p>No system is 100% secure, but because no personal data leaves your device beyond a coarse coordinate query and search text, the exposure is minimal.</p>
 
@@ -137,8 +138,8 @@ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
 <tr><td>Last fetched forecast / air quality</td><td>Local cache on device</td><td>Replaced on next refresh; removed on uninstall</td></tr>
 <tr><td>Radar frame cache</td><td>Local cache on device</td><td>Evicted automatically (stale frames dropped); removed on uninstall</td></tr>
 <tr><td>Home location (name + coordinates)</td><td>Local UserDefaults / App Group container</td><td>Until changed; removed on uninstall</td></tr>
-<tr><td>App preferences (model, alert settings, voice history, recent weekend suggestions)</td><td>Local UserDefaults</td><td>Until changed; removed on uninstall</td></tr>
-<tr><td>Widget cache (today headline, weekend snapshot)</td><td>Local App Group container</td><td>Replaced on refresh; removed on uninstall</td></tr>
+<tr><td>App preferences (model, units, alert settings, voice history, recent weekend suggestions)</td><td>Local UserDefaults</td><td>Until changed; removed on uninstall</td></tr>
+<tr><td>Widget and Live Activity cache (today headline, weekend snapshot, current conditions)</td><td>Local App Group container</td><td>Replaced on refresh; removed on uninstall</td></tr>
 </tbody>
 </table>
 <p>We store nothing on any server, so there is nothing for us to retain or delete.</p>
@@ -146,7 +147,7 @@ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
 <h2>Your Rights</h2>
 <p>Under GDPR and applicable privacy laws, you have the following rights:</p>
 <ul>
-<li><strong>Withdraw consent</strong> — Change or revoke location permissions at any time in iOS Settings &gt; Privacy &amp; Security &gt; Location Services &gt; Soluna. This is the primary control available to you.</li>
+<li><strong>Withdraw consent</strong> — Change or revoke location permissions at any time in iOS Settings &gt; Privacy &amp; Security &gt; Location Services &gt; Cielis. This is the primary control available to you.</li>
 <li><strong>Access, correction, deletion, portability</strong> — Since we store no personal data on our servers, there is no data to access, correct, delete, or export. All data resides on your device and is removed when you uninstall the App.</li>
 <li><strong>Restrict processing</strong> — Deny location permissions for the App in your device settings.</li>
 <li><strong>Object</strong> — You may object to processing by ceasing use of the App.</li>
@@ -184,7 +185,7 @@ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
 <ul>
 <li><strong>Web form:</strong> <a href="https://tally.so/r/lbXAE5">https://tally.so/r/lbXAE5</a></li>
 <li><strong>Support:</strong> <a href="https://matteocrippa.it/support">https://matteocrippa.it/support</a></li>
-<li><strong>Hosted policy:</strong> <a href="https://matteocrippa.it/privacy-policy/soluna/">https://matteocrippa.it/privacy-policy/soluna/</a></li>
+<li><strong>Hosted policy:</strong> <a href="https://matteocrippa.it/privacy-policy/cielis/">https://matteocrippa.it/privacy-policy/cielis/</a></li>
 <li><strong>Developer:</strong> Matteo Crippa</li>
 </ul>
 <p>For questions about this privacy policy, the data disclaimer, or the App, please use the contact form above.</p>
