@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy - DRVNG</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;max-width:720px;margin:0 auto;padding:2rem 1rem;color:#333}
+h1{font-size:1.5rem;margin-bottom:0.25rem}
+h2{font-size:1.2rem;margin-top:2rem}
+h3{font-size:1rem;margin-top:1.5rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem}
+th,td{border:1px solid #ddd;padding:.5rem;text-align:left}
+th{background:#f5f5f5}
+hr{border:none;border-top:1px solid #ddd;margin:2rem 0}
+footer{font-size:.85rem;color:#666;margin-top:2rem}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p><em>Last updated: December 29, 2026</em></p>
+
+<h2>Introduction</h2>
+<p>DRVNG (the "App") is developed and operated by Matteo Crippa ("we", "us", "our"). This Privacy Policy explains how your information is handled when you use the App, and what the App stores on your device and — only if you choose to enable it — in your private iCloud account.</p>
+<p>DRVNG is a personal driving passport for iPhone (iOS 26+), localized in English, Italian, Spanish and French. It automatically detects car journeys, estimates distance and duration on the device, attributes countries and vehicles where confidence allows, and builds a lifetime record of your driving life: a Driving Passport (lifetime distance, time behind the wheel, countries driven in, milestones), a journey ledger, a Garage of vehicles you have driven, a cinematic Driving Yearbook, advanced statistics, widgets, a Live Activity, and a CarPlay interface. Optional DRVNG Premium features are offered as an auto-renewable subscription through Apple's App Store.</p>
+<p><strong>Privacy is a core design principle.</strong> The App has no account, no sign-in, no backend server of ours, no analytics or crash-reporting SDKs, no advertising and no tracking. Raw location samples are processed temporarily in memory to estimate distance and country attribution and are then discarded — the App never stores routes, maps, breadcrumbs, or replayable location history. Everything the App remembers about your driving is stored locally on your device, or in your private iCloud Drive container only if you explicitly enable iCloud Backup.</p>
+<p>By using the App, you agree to the handling of information described in this policy.</p>
+
+<h2>Information We Process and Store</h2>
+<p>We do not operate a server and we do not receive your data. The App processes the following information locally on your device to provide its features:</p>
+
+<h3>Location Data and Journey Detection</h3>
+<p>Location access is used only to detect journeys, estimate distance, and attribute the countries you drive in. Processing is deliberately minimal:</p>
+<ul>
+<li><strong>When you grant permission</strong>, the App asks for <strong>Always</strong> location access so it can detect journeys while the app is not open, and background location updates are used while a journey is active. You may deny location access and still use the App with manual Start Journey / End Journey controls.</li>
+<li><strong>Detection:</strong> the App uses iOS significant-location-change monitoring and the device's motion activity to notice a probable car journey. While a journey is active, the App reads location updates at best-available accuracy and filters out low-accuracy samples (above roughly 50&nbsp;m) and implausibly fast movements.</li>
+<li><strong>Distance estimation:</strong> distances are calculated entirely on your device from the temporary location samples in memory.</li>
+<li><strong>Country attribution:</strong> a small set of selected location samples (at most one every five minutes, from samples accurate to roughly 50&nbsp;m) is sent to Apple's MapKit reverse-geocoding service to resolve a country code. Only the resulting country code(s), with confidence values and — where reliable — estimated distance and duration, are retained in the journey summary.</li>
+<li><strong>Raw samples are discarded:</strong> the temporary location samples are kept only in memory while the journey is active and during its final on-device calculation, then discarded when the journey ends, is discarded, or tracking stops. The App does not write your raw coordinates to storage and does not store routes, polylines, breadcrumbs, maps or replayable location history.</li>
+<li><strong>Crash-recovery checkpoint:</strong> to recover an interrupted journey after a crash or restart, the App writes a small local checkpoint file (<code>journey-checkpoint.json</code>) containing only the journey start time, last activity time, running distance, and per-country sample counters. It contains <strong>no coordinates</strong> and is deleted when the journey ends, is discarded, or is recovered.</li>
+</ul>
+
+<h3>Motion &amp; Fitness</h3>
+<p>With your permission, the App uses Apple's Core Motion activity service to identify automotive activity and indicate when a journey is likely to be underway. To catch journeys that started while the app was suspended, the App may query recent motion activity from the last few minutes. The raw motion history is used only on the device to estimate classification confidence and is not stored or transmitted. Motion &amp; Fitness is optional: manual journey controls remain available without it.</p>
+
+<h3>Driver, Vehicle and Audio-Route Signals</h3>
+<p>To help attribute a journey to a driver and a vehicle, the App reads the device's current audio output route (for example CarPlay or car Bluetooth audio) and whether a CarPlay car-audio route is present. This is read only as a routing/connection signal on the device; the App does not access your microphone, does not record or listen to audio, and does not store audio content. Combined with your last-used vehicle and any role you have corrected previously, the App may classify a journey as Driver, Passenger or Other Transport with a confidence value. If confidence is low, the journey is left in Needs Review for you to confirm or correct. Your learned role preference and the IDs of journeys you have already been prompted about are stored locally so the App does not ask repeatedly.</p>
+
+<h3>Journey Summaries and Driving Passport</h3>
+<p>When a journey is saved, the App stores a summary — never the route — using Apple's on-device SwiftData framework. A journey summary contains:</p>
+<ul>
+<li>Journey identifier and timestamps (created, updated, started and ended)</li>
+<li>Estimated distance and duration, plus distance, classification and country confidence values</li>
+<li>Country segments: country code, optional distance and duration, and confidence</li>
+<li>Optional vehicle reference, role (driver, passenger, other transport or unknown), provenance (automatic, manual or corrected) and review state (confirmed, needs review or dismissed)</li>
+</ul>
+<p>These summaries power the Driving Passport, journey ledger, country stamps, milestones, statistics and the Driving Yearbook. There is no location geometry in them and no route can be reconstructed from them.</p>
+
+<h3>Garage and Vehicle Photos</h3>
+<p>For each vehicle you add, the App stores on your device the details you enter: display name, optional make, model, year and colour, ownership type (owned, leased, rented, borrowed or other), active status, and an optional photo reference. If you choose a photo for a vehicle using Apple's system photo picker, the App receives only the photo you select, downscales it and saves a JPEG copy in its local Application Support container. The App does not browse or upload your photo library, does not access the camera, and does not request photo-library permission. Vehicle photos are stored locally on your device only and are not included in the optional iCloud backup.</p>
+
+<h3>Settings and Preferences</h3>
+<p>The App stores preferences locally in <code>UserDefaults</code>: whether onboarding is completed, your chosen home country, metric or imperial units, whether tracking is paused, your last-used vehicle, journey IDs you have already been prompted about, learned role preference, and iCloud backup settings (whether backup is enabled and the last backup date).</p>
+
+<h3>Widgets and Live Activity</h3>
+<p>So that the Home Screen and Lock Screen widgets can show your driving record without reopening the App, the App writes a local JSON snapshot (<code>drvng.widgetSnapshot.json</code>) into its private App Group container (<code>group.com.matteocrippa.drvng</code>). The snapshot contains lifetime totals, journey count, country codes, next milestone, a recent-journey summary (start time, distance, duration, country code, vehicle name and role), vehicle summary names/counts, and unit preference. This data stays on your device and is accessible only to the App and its Widget extension. The journey Live Activity (ActivityKit) similarly keeps its own local state on the device while a journey is in progress and ends it afterwards. There are no remote push notifications.</p>
+
+<h3>Optional iCloud Backup</h3>
+<p>iCloud Backup is <strong>off by default</strong>. If you turn on <strong>Settings &gt; iCloud Backup</strong>, the App saves a JSON backup file (<code>DRVNG-Backup.json</code>) in your own private iCloud Drive container for the App (<code>iCloud.com.matteocrippa.drvng</code>), using Apple's iCloud Documents service. Because iCloud Backup is enabled, the App refreshes that file after changes; you can also run Back Up Now, restore from an existing backup, or tap Delete iCloud Backup at any time.</p>
+<p>The backup contains only your journey summaries (including country segments, confidence values, role, provenance, review state and vehicle references), your vehicle profile details (display name, make, model, year, colour, ownership type and a local photo filename reference — the photo image itself is <strong>not</strong> included), your home country and unit preference, and a backup version and timestamp. It does <strong>not</strong> contain raw location samples, routes, motion history, widget snapshots, Live Activity data or vehicle photos. We have no access to your iCloud account or backup; Apple stores it under your iCloud account and handles it according to Apple's terms and privacy policy. Deleting the App alone may leave the backup in iCloud Drive; use Delete iCloud Backup in Settings to remove it.</p>
+
+<h3>Subscriptions and Purchases</h3>
+<p>DRVNG is free to use without Premium. DRVNG Premium is an optional auto-renewable subscription offered through Apple's App Store with two plans in the same subscription group: Monthly (<code>com.matteocrippa.drvng.premium.monthly</code>) and Annual (<code>com.matteocrippa.drvng.premium.annual</code>). There is no free trial. Both plans unlock Advanced Statistics, the cinematic Driving Yearbook and shareable cards.</p>
+<p>Purchases, payment processing, renewals and refunds are handled entirely by Apple through StoreKit. We do not receive or store your payment card details, App Store account credentials or payment information. The App reads your subscription entitlement on your device through StoreKit so Premium features stay unlocked, and Restore Purchases uses Apple's App Store sync. You can manage or cancel a subscription in your App Store account settings; the price shown in the App Store and on the paywall applies and may vary by region. Use of the App Store is also governed by Apple's privacy policy and Apple's standard end-user license terms.</p>
+
+<h3>History Export</h3>
+<p>In Settings you can export your history as JSON or CSV. The export is generated locally on your device and handed to the standard iOS document picker/share sheet, where you choose where it goes. We do not receive a copy, and any file you send to another app or service is governed by that destination's privacy policy.</p>
+
+<h3>CarPlay</h3>
+<p>The App includes a CarPlay interface that shows summaries from your local ledger and lets you start/end a journey manually or confirm a journey's role while connected. The CarPlay scene reads and updates the same local data on your device; it does not send data to us or to a DRVNG server.</p>
+
+<h3>Information We Do NOT Collect</h3>
+<p>We do <strong>not</strong> collect, store, or share:</p>
+<ul>
+<li>Name, email address, phone number, or any contact information (unless you choose to send us a message through the support form)</li>
+<li>Account credentials — the App has no accounts, sign-in, or registration</li>
+<li>Device identifiers (IDFA, advertising ID, vendor ID, etc.)</li>
+<li>Precise GPS routes, breadcrumb trails, maps, or replayable location history</li>
+<li>Persistent latitude/longitude histories or raw location streams uploaded to a backend</li>
+<li>Raw motion activity history or audio/microphone content</li>
+<li>Usage analytics, crash reports, telemetry, or behavioural tracking</li>
+<li>Advertising or cross-app/cross-site tracking data</li>
+<li>Payment or financial information — purchases are handled by Apple</li>
+<li>Your photo library, contacts, calendar, or media — only the specific vehicle photo you pick is copied locally</li>
+<li>Health or biometric data</li>
+<li>Remote push-notification tokens — the App uses no remote push notifications</li>
+</ul>
+
+<h2>How We Use Your Information</h2>
+<p>All processing described above happens on your device to provide the features you request in the App:</p>
+<ul>
+<li>To detect car journeys automatically (or track them manually when you choose), estimate distance and duration, and attribute countries using MapKit reverse geocoding</li>
+<li>To classify a journey as Driver, Passenger or Other Transport and attribute your vehicle, and to ask you to confirm or correct uncertain journeys</li>
+<li>To build your Driving Passport, country stamps, milestones, journey history, statistics, Garage and Driving Yearbook</li>
+<li>To calculate and display your summaries in widgets and the Live Activity, and to show journey information and controls in CarPlay</li>
+<li>To back up and restore your summaries when you choose to enable iCloud Backup</li>
+<li>To verify your DRVNG Premium entitlement locally through StoreKit</li>
+<li>To export your history when you choose to do so</li>
+</ul>
+<p>We do not use your information for advertising, profiling, credit checks, insurance decisions, driver scoring, or sale to third parties.</p>
+
+<h2>Legal Basis for Processing</h2>
+<p>Under the General Data Protection Regulation (GDPR), we rely on:</p>
+<ul>
+<li><strong>Consent</strong> — We access Motion &amp; Fitness and Location only after you grant permission through the iOS permission dialogs. You can withdraw consent at any time in iOS Settings. Enabling iCloud Backup is also your explicit choice and can be switched off at any time.</li>
+<li><strong>Performance of a requested service</strong> — The App stores and processes the local summaries, vehicle details, preferences and exports needed to provide the features you use. Optional subscriptions are processed by Apple under your purchase agreement with Apple.</li>
+</ul>
+<p>Because we operate no backend and do not receive your data, no other processing or profiling takes place. Processing is limited to what you request in the App.</p>
+
+<h2>How We Share Your Information</h2>
+<p><strong>We do not sell, rent, trade, or share your personal information with anyone.</strong> The App never sends data to a server we operate. Limited data leaves your device only in the cases below:</p>
+<ul>
+<li><strong>Apple services:</strong> Selected location samples are sent to Apple Maps reverse geocoding to resolve country codes; optional iCloud Backup is stored in your private iCloud account; App Store/StoreKit processes subscriptions and entitlements. Apple handles these services under its own privacy policy.</li>
+<li><strong>Your chosen destinations:</strong> If you export a JSON/CSV file or share a Yearbook card, you choose where it goes through the system share sheet; that destination's privacy rules apply.</li>
+<li><strong>Legal compliance:</strong> We may disclose information only if required to do so by law or in response to valid legal process. Since we collect no personal data on any backend, there is nothing meaningful to disclose.</li>
+<li><strong>Business transfers:</strong> In the unlikely event of a merger, acquisition, or sale of assets, no user data held by us would be transferred because we hold none.</li>
+</ul>
+
+<h2>Third-Party Services and Data Sources</h2>
+<p>The App uses no third-party analytics, crash-reporting, advertising, tracking, or data-broker services. The only third-party services involved are provided by Apple and are called by iOS system frameworks:</p>
+<table>
+<thead>
+<tr><th>Service</th><th>What the App Uses It For</th><th>Data Sent</th></tr>
+</thead>
+<tbody>
+<tr><td>Apple MapKit reverse geocoding</td><td>Country attribution for journeys (only the resolved country code(s) and aggregated journey totals/confidence are retained; no coordinates)</td><td>Selected location samples (at most one every five minutes from accurate samples) sent to Apple's map service</td></tr>
+<tr><td>Apple iCloud Drive (optional)</td><td>Optional backup and restore of journey summaries, vehicle profiles and a few settings in the user's private iCloud container</td><td><code>DRVNG-Backup.json</code> written to <code>iCloud.com.matteocrippa.drvng</code>; requires the user to enable iCloud Backup</td></tr>
+<tr><td>Apple App Store / StoreKit</td><td>Optional DRVNG Premium auto-renewable subscriptions, purchase restoration and entitlement verification</td><td>Transaction data handled entirely by Apple; we receive no payment details</td></tr>
+<tr><td>Apple system frameworks on device: Core Location, Core Motion, AVFoundation audio route, CarPlay, WidgetKit, ActivityKit, PhotosPicker, SwiftData</td><td>Journey detection and distance estimation, motion context, CarPlay interface, widgets, Live Activity, optional vehicle photo selection and local storage</td><td>None sent to us; system APIs operate on the device (audio route is read as a connection signal, not audio content)</td></tr>
+</tbody>
+</table>
+<p><strong>The App contains no third-party analytics, crash reporting, advertising, or tracking SDKs.</strong> Specifically: no Firebase, no Sentry, no Crashlytics, no Google Analytics, no Amplitude, no Mixpanel, no AdMob, no social media SDKs, no payment processors other than Apple, no remote push notification services, and no remote configuration or A/B testing frameworks.</p>
+
+<h2>Data Disclaimer and Estimated Journeys</h2>
+<p>Please read this section carefully.</p>
+<p><strong>Estimates, not measurements.</strong> Distance, duration, country attribution, driver/passenger classification and vehicle attribution shown in the App are <strong>estimates computed from device signals</strong>. GPS accuracy varies with tunnels, urban canyons, weather and battery settings; Core Motion cannot reliably distinguish cars from motorcycles or other motorised transport, and cannot reliably tell a driver from a passenger. Confidence values and the Needs Review queue exist precisely because the App is best-effort, not exact. You can confirm, correct or dismiss journeys at any time.</p>
+<p><strong>Not a certified odometer.</strong> The App is not a certified odometer or tax, expense, reimbursement, insurance, legal or financial record-keeping system. Do not rely on its totals for mileage reimbursement, tax reporting, insurance claims, legal disputes or any purpose requiring accurate certified measurement.</p>
+<p><strong>Not a safety or navigation app.</strong> DRVNG does not provide navigation, traffic warnings, emergency alerts, or driver scoring, and it does not monitor your driving behaviour. Drive safely and obey all traffic laws. Do not interact with your iPhone while driving; use CarPlay where available for in-car controls, and only make changes when safely parked.</p>
+<p><strong>Limitation of liability.</strong> To the maximum extent permitted by applicable law, we are <strong>not liable</strong> for any loss or damage arising from your reliance on estimates, classifications, or summaries shown in the App. The App is provided "as is" and without warranty of accuracy, completeness, or timeliness.</p>
+
+<h2>Cookies and Tracking Technologies</h2>
+<p>The App does not use cookies or any form of tracking technology. There are no web views in the App, no cookie storage, and no fingerprinting mechanisms. Links to our website, support form, App Store terms or privacy pages open in your browser and are governed by those websites' own policies.</p>
+
+<h2>Data Security</h2>
+<p>The App processes and stores data locally on your device using iOS sandboxing and on-device frameworks. We operate no backend server, so there is no server-side user data that could be breached.</p>
+<ul>
+<li><strong>On-device processing:</strong> Journey detection, distance estimation, summaries, photos, widgets and Live Activity data stay inside the App's sandbox and its private App Group container</li>
+<li><strong>Encrypted Apple services:</strong> Apple MapKit, iCloud Drive and the App Store use Apple's encrypted services and HTTPS</li>
+<li><strong>App Sandbox and device protection:</strong> iOS sandboxing prevents unauthorized access by other apps; device passcode and iOS data protection protect on-device files</li>
+<li><strong>Data minimization:</strong> Only the minimum information needed for journeys and summaries is retained; raw location samples are discarded after use</li>
+</ul>
+<p>No method of storage or transmission is 100% secure. Because we hold no user data on any server, the exposure is limited to your device and your own iCloud account.</p>
+
+<h2>Data Retention</h2>
+<p>All App data is stored locally on your device, and optionally in your private iCloud Drive container if you enable iCloud Backup, and is removed as described below:</p>
+<table>
+<thead>
+<tr><th>Data</th><th>Storage</th><th>Retention</th></tr>
+</thead>
+<tbody>
+<tr><td>Raw location samples (in memory only)</td><td>Memory while a journey is active</td><td>Discarded when the journey ends, is discarded, or tracking stops; never persisted</td></tr>
+<tr><td>Crash-recovery journey checkpoint (no coordinates)</td><td>Local Application Support (<code>journey-checkpoint.json</code>)</td><td>Deleted when the journey ends, is discarded, or is recovered; removed on uninstall</td></tr>
+<tr><td>Journey summaries and country segments</td><td>Local SwiftData on device</td><td>Until deleted in the App or uninstalled; Delete All Data erases them</td></tr>
+<tr><td>Vehicle profiles</td><td>Local SwiftData on device</td><td>Until deleted in the App or uninstalled; Delete All Data erases them</td></tr>
+<tr><td>Vehicle photos (chosen by you)</td><td>Local Application Support (<code>VehiclePhotos</code>)</td><td>Until removed by you or Delete All Data; removed on uninstall</td></tr>
+<tr><td>Settings and preferences (home country, units, tracking, role learning, prompted journey IDs, backup flags)</td><td>Local <code>UserDefaults</code></td><td>Until changed, Delete All Data, or uninstall</td></tr>
+<tr><td>Widget snapshot</td><td>Local App Group file (<code>drvng.widgetSnapshot.json</code>)</td><td>Refreshed as your totals change; emptied on Delete All Data; removed on uninstall</td></tr>
+<tr><td>Live Activity state</td><td>Local ActivityKit state managed by iOS</td><td>Ended by the App when the journey ends; managed by iOS</td></tr>
+<tr><td>Optional iCloud backup (<code>DRVNG-Backup.json</code>)</td><td>Your private iCloud Drive container</td><td>Until overwritten, Delete iCloud Backup, Delete All Data, or erased by you in iCloud; not accessible to us</td></tr>
+<tr><td>Premium entitlement</td><td>Verified locally through StoreKit / Apple</td><td>Managed by Apple and restorable through the App Store at any time</td></tr>
+</tbody>
+</table>
+<p>Delete All Data in Settings removes local journeys, vehicles, photos, preferences and the iCloud backup, and ends any active journey/Live Activity. Deleting the App removes its local container; remember to use Delete iCloud Backup first if you also want to remove your backup from iCloud Drive. We store nothing on any server of ours, so there is nothing for us to retain or delete.</p>
+
+<h2>Your Rights</h2>
+<p>Under the GDPR and applicable privacy laws, you have the following rights:</p>
+<ul>
+<li><strong>Withdraw consent</strong> — Change or revoke Motion &amp; Fitness, Location, or other permissions at any time in iOS Settings. You can also turn off iCloud Backup in the App's Settings.</li>
+<li><strong>Access, correction, deletion, portability</strong> — All your data is on your device and under your control: review, correct or delete journeys and vehicles in the App, export your history as JSON or CSV in Settings, or use Delete All Data to erase everything. Delete iCloud Backup removes the iCloud copy. We hold no server data to access or delete.</li>
+<li><strong>Restrict processing / object</strong> — Pause tracking, deny permissions, disable iCloud Backup, or stop using the App at any time.</li>
+<li><strong>Lodge a complaint</strong> — You have the right to lodge a complaint with your local data protection authority. In Italy this is the Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>).</li>
+</ul>
+<p>If you are in California or another jurisdiction with consumer privacy rights (CCPA/CPRA, etc.), note that we do not sell or share personal information, do not use it for cross-context behavioural advertising, and do not discriminate against you for exercising your rights. To exercise any right or ask a question, contact us using the information below.</p>
+
+<h2>International Data Transfers</h2>
+<p>We do not transmit your personal data across borders ourselves and we operate no backend. When the App calls Apple services, Apple processes the limited data described above (MapKit reverse-geocoding requests, optional iCloud Drive backup, StoreKit purchases) under its own privacy policy and safeguards, including its Data Privacy Framework or Standard Contractual Clauses commitments where relevant. Your optional iCloud backup is stored in your iCloud account under Apple's terms.</p>
+
+<h2>Children's Privacy</h2>
+<p>The App is not intended for children under 13 (or the applicable age threshold in your jurisdiction). We do not knowingly collect personal information from children — in fact, we do not collect personal information from any user on any server. Data created by the App stays on the user's device.</p>
+
+<h2>Apple Privacy Manifest</h2>
+<p>The App includes a <code>PrivacyInfo.xcprivacy</code> file that declares:</p>
+<ul>
+<li><strong>No tracking</strong> (<code>NSPrivacyTracking: false</code>)</li>
+<li><strong>No tracking domains</strong> (<code>NSPrivacyTrackingDomains: []</code>)</li>
+<li><strong>No collected data types</strong> (<code>NSPrivacyCollectedDataTypes: []</code>)</li>
+<li><strong>Required API reasons only</strong> for the data accessed: <code>UserDefaults</code> (<code>CA92.1</code>)</li>
+</ul>
+<p>The App's <code>Info.plist</code> includes usage descriptions for Motion &amp; Fitness and Location (When In Use and Always) so you can see why those permissions are requested. The App also declares the App Group for its widgets and an iCloud Drive container used only for the optional backup.</p>
+
+<h2>Changes to This Privacy Policy</h2>
+<p>We may update this policy from time to time. Changes will be posted on this page with an updated "Last updated" date. For material changes, we may provide additional notice through the application or on this page before they take effect.</p>
+
+<h2>Governing Law</h2>
+<p>This policy is governed by the laws of Italy. The following privacy laws apply to our processing of your data:</p>
+<ul>
+<li>General Data Protection Regulation (GDPR) — European Union</li>
+<li>ePrivacy Directive — European Union</li>
+</ul>
+<p>Jurisdiction-specific rights (CCPA, CPRA, etc.) for users outside the EU are acknowledged; because we collect no personal data on any backend, no additional compliance measures are triggered, and nothing in this policy limits mandatory consumer or privacy rights you have where you live.</p>
+
+<h2>Contact Us</h2>
+<ul>
+<li><strong>Web form:</strong> <a href="https://tally.so/r/lbXAE5">https://tally.so/r/lbXAE5</a> (messages you send are processed by Tally solely to respond to your enquiry)</li>
+<li><strong>Support:</strong> <a href="https://matteocrippa.it/support">https://matteocrippa.it/support</a></li>
+<li><strong>Hosted policy:</strong> <a href="https://matteocrippa.it/privacy-policy/drvng/">https://matteocrippa.it/privacy-policy/drvng/</a></li>
+<li><strong>Developer:</strong> Matteo Crippa</li>
+</ul>
+<p>For questions about this privacy policy, the data disclaimer, or the App, please use the contact form above.</p>
+
+<hr>
+<footer>
+<p>&copy; 2026 Matteo Crippa. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
