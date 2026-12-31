@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy - Kage</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;max-width:720px;margin:0 auto;padding:2rem 1rem;color:#333}
+h1{font-size:1.5rem;margin-bottom:0.25rem}
+h2{font-size:1.2rem;margin-top:2rem}
+h3{font-size:1rem;margin-top:1.5rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem}
+th,td{border:1px solid #ddd;padding:.5rem;text-align:left}
+th{background:#f5f5f5}
+hr{border:none;border-top:1px solid #ddd;margin:2rem 0}
+footer{font-size:.85rem;color:#666;margin-top:2rem}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p><em>Last updated: December 30, 2026</em></p>
+
+<h2>Introduction</h2>
+<p>Kage (the "App") is developed and operated by Matteo Crippa ("we", "us", "our"). This Privacy Policy explains how the App handles your information when you use Kage on iPhone, iPad, or Mac.</p>
+<p>Kage is a local-first KeePass-compatible password manager. <strong>Privacy is a core design principle</strong> — the App has no Kage account, no Kage-operated server, no analytics, and no telemetry. Your vault is an encrypted <code>.kdbx</code> file that stays on your devices and in your own iCloud Drive account.</p>
+
+<h2>Information We Collect</h2>
+<p><strong>We do not collect any personal information.</strong> We do not operate any server that receives your data, and we have no account system or sign-in.</p>
+<ul>
+<li><strong>No account:</strong> Kage does not require registration, email, or sign-in</li>
+<li><strong>No analytics or telemetry:</strong> We do not collect usage statistics, crash reports, or diagnostics</li>
+<li><strong>No advertising:</strong> The App contains no advertising SDKs and no third-party trackers</li>
+<li><strong>No Kage-operated servers:</strong> Only encrypted vault ciphertext leaves the device, and only through your own iCloud Drive account</li>
+</ul>
+
+<h3>Vault Data and iCloud Drive</h3>
+<p>Your passwords, passkeys, one-time codes, notes, attachments, icons, and vault history are stored inside an encrypted KeePass KDBX file (AES-256 with Argon2id key derivation). The master password is never transmitted or stored on any server and cannot be recovered by us.</p>
+<ul>
+<li>When iCloud Drive sync is enabled, your encrypted <code>.kdbx</code> file is stored in <strong>your own iCloud Drive container</strong> and synced by Apple under Apple's Privacy Policy</li>
+<li>AutoFill mirrors and pending changes are stored encrypted in an App Group container on your device and are never sent to us</li>
+<li>Vault decryption happens on-device</li>
+</ul>
+
+<h3>In-App Purchases (Kage Pro)</h3>
+<p>Kage Pro is an auto-renewing monthly subscription processed entirely by Apple through StoreKit. We do not receive or store your payment details, billing address, or Apple Account credentials.</p>
+<ul>
+<li>Apple provides the App with a verified entitlement status so Kage Pro features can be unlocked</li>
+<li>Subscription management and cancellation are handled by Apple in your Apple Account settings</li>
+<li>We do not collect purchase history beyond the on-device entitlement state</li>
+</ul>
+
+<h3>Optional Network Features</h3>
+<p>Kage does not send data to any Kage-operated service. Two optional features may contact the network only when you choose to use them:</p>
+<ul>
+<li><strong>Favicon fetching:</strong> If you tap "Fetch favicon", Kage requests the icon directly from the website URL on the entry. No Kage server is involved; the website's own privacy policy applies to that request</li>
+<li><strong>Browser bridge, CLI, and MCP access:</strong> These integrations run only on your Mac over local, authenticated sockets between the app and the helper processes or browser extension you installed. They do not connect to any external server</li>
+</ul>
+
+<h3>Device Permissions</h3>
+<ul>
+<li><strong>Face ID / Touch ID / Optic ID:</strong> Used only on-device to unlock your vault and AutoFill through the system Keychain. Biometric data is handled by your device and is never collected by us</li>
+<li><strong>Files and iCloud Drive:</strong> Used only to read and write the vault file you choose</li>
+</ul>
+
+<h3>Information We Do NOT Collect</h3>
+<p>We do <strong>not</strong> collect, store, or share:</p>
+<ul>
+<li>Name, email address, phone number, or any contact information</li>
+<li>Vault contents, passwords, passkeys, one-time codes, or notes</li>
+<li>Device identifiers (IDFA, advertising ID, vendor ID, etc.)</li>
+<li>Browsing history, location data, or behavioral data</li>
+<li>Payment or financial information</li>
+<li>Usage analytics, crash reports, or telemetry</li>
+</ul>
+
+<h2>How We Use Your Information</h2>
+<p>Because we do not collect personal information, we do not use your information for any purpose other than providing the App on your device. All vault processing, encryption, merging, and AutoFill matching happens locally.</p>
+
+<h2>Data Sharing and Disclosure</h2>
+<p>We do not sell, rent, trade, or share your information. We do not use third-party analytics, advertising, or data-broker services.</p>
+<ul>
+<li><strong>Apple iCloud Drive:</strong> Stores your encrypted vault file when you enable iCloud sync</li>
+<li><strong>Apple App Store:</strong> Processes Kage Pro subscriptions and provides entitlement verification</li>
+</ul>
+
+<h2>Data Retention and Deletion</h2>
+<ul>
+<li>Your vault file remains under your control; you can delete it from your device or iCloud Drive at any time</li>
+<li>Deleting the App removes its local data on that device; copies of the encrypted vault file in your iCloud Drive remain until you delete them</li>
+<li>We retain no personal data because we collect none</li>
+</ul>
+
+<h2>Your Rights</h2>
+<p>Under the General Data Protection Regulation (GDPR) and similar laws, you have rights to access, correct, delete, restrict, or export your personal data. Because Kage collects no personal data, there is no personal data held by us to exercise these rights against. You retain full control of your vault file at all times.</p>
+
+<h2>Children's Privacy</h2>
+<p>The App is not intended for children under 13 (or the applicable age threshold in your jurisdiction). We do not knowingly collect any personal information from children — we do not collect personal information from any user regardless of age.</p>
+
+<h2>Apple Privacy Manifest</h2>
+<p>The App includes a <code>PrivacyInfo.xcprivacy</code> file that declares:</p>
+<ul>
+<li><strong>No tracking</strong> (<code>NSPrivacyTracking: false</code>)</li>
+<li><strong>No collected data types</strong></li>
+<li><strong>No tracking domains</strong></li>
+<li><strong>Required API reasons only:</strong> UserDefaults access (CA92.1)</li>
+</ul>
+
+<h2>Changes to This Privacy Policy</h2>
+<p>We may update this policy from time to time. Changes will be posted on this page with an updated "Last updated" date. For material changes, we may provide additional notice through the application.</p>
+
+<h2>Governing Law</h2>
+<p>This policy is governed by the laws of Italy. The following privacy laws apply to our processing of your data:</p>
+<ul>
+<li>General Data Protection Regulation (GDPR) — European Union</li>
+<li>ePrivacy Directive — European Union</li>
+</ul>
+<p>Jurisdiction-specific rights (CCPA, CPRA, etc.) for users outside the EU are acknowledged; however, because we collect no personal data, no additional compliance measures are triggered.</p>
+
+<h2>Contact Us</h2>
+<ul>
+<li><strong>Web form:</strong> <a href="https://tally.so/r/lbXAE5">https://tally.so/r/lbXAE5</a></li>
+<li><strong>Hosted policy:</strong> <a href="https://matteocrippa.it/privacy-policy/kage/">https://matteocrippa.it/privacy-policy/kage/</a></li>
+<li><strong>Developer:</strong> Matteo Crippa</li>
+</ul>
+<p>For questions about this privacy policy or your data, please use the contact form above.</p>
+
+</body>
+</html>
